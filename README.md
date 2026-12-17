@@ -4,6 +4,30 @@ Paket kerja Gemini untuk membuat Reels mentorship dengan React, TypeScript dan R
 
 ![Sepuluh cuplikan E14](review/contact.png)
 
+## Pilih gaya animasi
+
+Unduh [Mekara-Styles.html](Mekara-Styles.html) lewat Download raw file, lalu buka di browser untuk melihat delapan studi gerak dan menyalin prompt. Jika repo sudah ada di komputer, buka langsung file HTML di root proyek.
+
+| Kode | Gaya | Contoh |
+|---|---|---|
+| A | Editorial | Baliho di jalan muncul lagi di ponsel |
+| B | Stick Figure | Pelanggan menyerahkan simpul masalah |
+| C | Paper Cut | Potongan informasi menyatu |
+| D | Diagram | Token menunggu konfirmasi |
+| E | Komik | Pertanyaan mengambil alih panel |
+| F | Isometrik | Paket berpindah ke kurir |
+| G | Kinetic Type | Kata membuka ruang untuk bukti |
+| H | Blueprint | Bagian mesin dirakit |
+
+Buka repo di Gemini dan gunakan [mekara-motion](.gemini/skills/mekara-motion/SKILL.md). Jika skill belum terdeteksi, minta Gemini membaca GEMINI.md dan SKILL.md secara langsung.
+
+- “Gunakan mekara-motion untuk E01” menampilkan menu dan menunggu pilihan.
+- “Buat N09 gaya C” langsung memakai kolase.
+- “Buat A06 dengan B+D” memakai karakter sebagai pemeran utama dan diagram sebagai penjelas.
+- “Buat R01–R03 AUTO” memilih gaya per cerita.
+
+Menu mengikuti instruksi percakapan. Dukungan tombol bergantung pada aplikasi. Watermark akun Eral memakai **eralsadewa** dan akun lain memakai **Mekara**.
+
 ## Mulai
 
 Buka folder repo ini sebagai workspace. Gemini CLI membaca skill di `.gemini/skills/mekara-motion/SKILL.md`. Untuk antarmuka Gemini lain yang disebut Neon, dukungan pemuatan otomatis belum diuji. Jika perlu masukkan GEMINI.md, SKILL.md, ketiga referensi dan brief episode ke konteks. Setelah mengekstrak ZIP, pastikan folder tersembunyi .gemini ikut terbawa.
@@ -25,6 +49,8 @@ Salin blok ini ke Gemini setelah membuka repo sebagai workspace. Ganti E01 di ba
 
 ```text
 EPISODE = E01
+GAYA = belum dipilih
+Jika gaya belum dipilih, tampilkan menu A–H dan AUTO dari GEMINI.md lalu tunggu jawabanku. Setelah pilihan jelas, lanjutkan seluruh langkah di bawah.
 
 Sutradarai dan bangun satu Reel mentorship berbahasa Indonesia sampai MP4 lokal. Kerjakan langsung di repo. Gunakan ID di atas untuk semua pengganti ID di bawah.
 
