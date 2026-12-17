@@ -1,0 +1,12 @@
+import {execFileSync} from 'node:child_process';
+const [file,output]=process.argv.slice(2);
+if(!file||!output)throw Error('node scripts/inspect.mjs out/E14.mp4 review/contact.png');
+const probe=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',file]));
+const v=probe.streams.find(s=>s.codec_type==='video');
+if(!v||!Number(v.nb_frames))throw Error('Need a video stream with frame count');
+const count=Number(v.nb_frames);
+const picks=count===720&&file.includes('E14')?[0,65,126,199,289,400,474,539,588,704]:Array.from({length:10},(_,i)=>Math.round((count-1)*i/9));
+const filter="select='"+picks.map(i=>'eq(n,'+i+')').join('+')+"',scale=270:480,tile=5x2:padding=4";
+execFileSync('ffmpeg',['-loglevel','error','-y','-i',file,'-vf',filter,'-frames:v','1',output]);
+console.log({width:v.width,height:v.height,frames:count,fps:v.avg_frame_rate,audio:probe.streams.some(s=>s.codec_type==='audio'),picks});
+if(v.width!==1080||v.height!==1920||v.avg_frame_rate!=='30/1')throw Error('Unexpected master dimensions or frame rate');
