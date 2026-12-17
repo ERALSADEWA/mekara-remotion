@@ -1,6 +1,6 @@
 # Mekara Motion
 
-Paket kerja Gemini untuk membuat Reels mentorship dengan React, TypeScript dan Remotion. Ada 70 brief solo, satu contoh film 24 detik beserta efek suara asli, dan panduan menyutradarai episode lain. Materi kampanye internal. Simpan repo tetap privat.
+Paket kerja Gemini untuk membuat Reels mentorship dengan React, TypeScript dan Remotion. Ada 70 brief solo, satu contoh film 24 detik beserta efek suara asli, dan panduan menyutradarai episode lain. Repo ini terbuka untuk umum. Jaga rekaman pribadi dan data akun di luar repo.
 
 ![Sepuluh cuplikan E14](review/contact.png)
 
@@ -19,9 +19,34 @@ Node 22+ dan npm. Untuk pemeriksaan video sediakan ffmpeg dan ffprobe.
 
 Render default menghasilkan out/E14.mp4. Untuk membuat ulang efeknya jalankan node scripts/audio.mjs. Skrip render memerlukan Chromium lokal atau unduhan browser saat awal. E14 memakai subtitle lengkap dan bunyi ketukan, belum memiliki voice-over. Sesuaikan timing setelah merekam narasi.
 
-## Prompt pertama untuk Gemini
+## Prompt produksi Gemini
 
-> Baca GEMINI.md dan aktifkan mekara-motion. Buat Reel N09 dari brief asli sampai MP4. Gunakan metafora potongan kertas yang salah ketik lalu menyatu jadi formulir yang bisa dikoreksi. Pertahankan narasi Indonesia. Pilih tiga kemungkinan staging lalu bangun yang terjelas tanpa suara. Jangan memakai layout tiket E14. Daftarkan Mekara-N09 terpisah, tulis shot sheet, render, periksa contact sheet dan perbaiki shot yang gagal. Laporkan apakah dubbing tersedia. Jangan unggah apa pun.
+Salin blok ini ke Gemini setelah membuka repo sebagai workspace. Ganti E01 di baris pertama untuk memilih episode lain. Contoh gagasan bus hanya berlaku untuk E01.
+
+```text
+EPISODE = E01
+
+Sutradarai dan bangun satu Reel mentorship berbahasa Indonesia sampai MP4 lokal. Kerjakan langsung di repo. Gunakan ID di atas untuk semua pengganti ID di bawah.
+
+1. Baca GEMINI.md, .gemini/skills/mekara-motion/SKILL.md dan ketiga file references di sebelahnya. Jalankan npm run brief -- ID. Cocokkan narasi, akun, sumber dan penanda waktu dengan briefs/episodes.json. Pertahankan narasi asli. Jangan memasukkan materi kasus bisnis, kick-off, angka atau ucapan mentor tambahan. Tandai sumber yang belum bisa kamu verifikasi.
+
+2. Tinjau review/contact.png dan review/E14.md untuk mempelajari tempo dan keterbacaan. Cari tiga cara berbeda untuk memperlihatkan satu ide utama tanpa suara. Pilih yang paling mudah dipahami di layar ponsel. Catat pilihan dan alasannya di review/ID.md beserta urutan adegan, rentang frame, narasi, fokus mata dan bunyi. Lanjutkan langsung ke implementasi.
+
+3. Buka dengan aksi yang sudah terbaca di frame pertama. Pertahankan satu benda atau bentuk dari awal sampai akhir. Ubah maknanya lewat gerakan. Untuk E01 misalnya, sebuah baliho melintas di balik jendela bus. Tiang jendela menyapu layar dan mengungkap ponsel. Bentuk khas di baliho muncul persis di posisi jempol yang berhenti menggulir. Beri jeda agar penonton mengenalinya sebelum narasi menjelaskan. Episode lain perlu mekanisme visualnya sendiri.
+
+4. Buat ilustrasi orisinal dengan React dan SVG. Atur gerak berdasarkan frame Remotion. Bedakan gerak dekat dan jauh, beri bobot pada objek, dan hentikan gerak sekunder saat informasi penting muncul. Hindari deretan kartu, zoom terus-menerus, efek neon acak dan teks sebagai satu-satunya animasi. Jaga takarir maksimal dua baris dan jauhkan dari kontrol Reels. Sinkronkan dengan rekaman jika ada. Jika belum ada, buat animatic bertakarir dengan efek suara yang sesuai aksi dan nyatakan bahwa dubbing belum tersedia.
+
+5. Buat src/episodes/ID.tsx beserta cue sendiri. Daftarkan Mekara-ID di src/index.tsx, 1080 × 1920, 30 fps. Pertahankan E14 dan pekerjaan lain. Jika episode sudah ada, buat revisi terpisah. Sesuaikan perintah render dengan nama revisinya. Tambahkan uji untuk timing dan kesesuaian takarir episode baru. Pasang dependensi dengan npm ci bila perlu.
+
+6. Jalankan pemeriksaan dan render komposisi yang benar. npm run render khusus E14.
+   npm run check
+   npx remotion render src/index.tsx Mekara-ID out/ID.mp4 --concurrency=2
+   node scripts/inspect.mjs out/ID.mp4 out/ID-review.png
+
+7. Buka gambar hasil pemeriksaan. Tinjau juga frame sebelum dan sesudah transisi tersulit. Apakah momen utama tetap jelas saat dibisukan? Apakah mata masih tahu harus melihat ke mana setelah potongan? Periksa teks terpotong, salah akun, jeda baca dan sinkronisasi. Perbaiki bagian gagal lalu render dan periksa ulang. Jika alat tidak tersedia, sebutkan apa yang belum diuji.
+
+Serahkan lokasi MP4, gambar tinjauan dan catatan adegan, durasi aktual, status audio, serta hasil pemeriksaan. Jangan mengunggah, menjadwalkan atau mengirim apa pun.
+```
 
 ## Peta repo
 
